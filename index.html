@@ -644,6 +644,22 @@
   .key-state{ font:600 12.5px/1.3 var(--fb); color:var(--ok); min-height:1em; }
   .key-state.bad{ color:var(--bad); }
 
+  /* ---------- unfold / fold: a short show when the Duo opens or closes (driven from JS, see foldFx) ----------
+     Two dark doors meet at the crease; an orange seam draws down it, the doors part and each half swings flat
+     from the hinge. --fx is the crease: the real hinge where the browser reports one, otherwise the centre. */
+  .unf{ --fx:calc((env(viewport-segment-right 0 0, 50vw) + env(viewport-segment-left 1 0, 50vw)) / 2);
+    position:fixed; inset:0; z-index:85; pointer-events:none; overflow:hidden; visibility:hidden; }
+  .unf.on{ visibility:visible; }
+  .unf .u-d{ position:absolute; top:0; bottom:0; background:var(--bg); will-change:transform; }
+  .unf .u-l{ left:0; width:var(--fx); }
+  .unf .u-r{ left:var(--fx); right:0; }
+  .unf .u-e{ position:absolute; top:0; bottom:0; width:2px; background:var(--ac); will-change:transform,opacity; }
+  .unf .u-l .u-e{ right:0; } .unf .u-r .u-e{ left:0; }
+  .unf .u-w{ position:absolute; top:0; bottom:0; left:var(--fx); width:280px; margin-left:-140px; opacity:0;
+    background:linear-gradient(90deg,transparent,var(--ac-dim) 30%,rgba(255,255,255,.05) 50%,var(--ac-dim) 70%,transparent); will-change:transform,opacity; }
+  .unf .u-s{ position:absolute; top:0; bottom:0; left:var(--fx); width:4px; margin-left:-2px; background:var(--ac); opacity:0; will-change:transform,opacity; }
+  html.unf-run .app{ overflow-x:clip; }
+
   /* ================= unfolded: the iPhone Duo's inner screen, tablets, desktops =================
      Two equal columns; the gutter sits on the centre line, which is where the Duo folds. */
   @media (min-width:600px){
@@ -2612,6 +2628,123 @@ $("reset").onclick=function(){
 (function(){
   var top=$("top"), on=false;
   addEventListener("scroll",function(){ var s=scrollY>4; if(s!==on){ on=s; top.classList.toggle("lift",s); } },{passive:true});
+})();
+
+/* ---------- unfold / fold (iPhone Duo) ----------
+   Opening the Duo swaps the 466px outer screen for the 626px inner one; the layout jumps from one column to two.
+   That jump is caught (the screen's area grows a lot while crossing the 600px line; turning the phone sideways
+   keeps the area, so it never fires) and covered with a short show: an orange seam draws down the crease, two
+   doors part from it, each half swings flat off the hinge and its cards spread outward. Folding plays a quicker
+   close: the seam shrinks to a point and the page settles in from the middle. Transform and opacity only. */
+var foldFx=(function(){
+  var mq=window.matchMedia&&matchMedia("(min-width:600px)");
+  if(!mq||!Element.prototype.animate) return function(){};
+  var area=innerWidth*innerHeight, settle=0, ov=null, anims=[], run=0;
+  var OUT="cubic-bezier(.16,1,.3,1)", DOOR="cubic-bezier(.7,0,.18,1)";
+  function arr(x){ return [].slice.call(x||[]); }
+  function vis(e){ var r=e.getBoundingClientRect(); return r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight; }
+  function overlay(){
+    if(ov) return ov;
+    ov=document.createElement("div"); ov.className="unf"; ov.setAttribute("aria-hidden","true");
+    ov.innerHTML='<i class="u-w"></i><i class="u-d u-l"><i class="u-e"></i></i><i class="u-d u-r"><i class="u-e"></i></i><i class="u-s"></i>';
+    document.body.appendChild(ov); return ov;
+  }
+  function go(el,kf,o){ var a=el.animate(kf,o); anims.push(a); return a; }
+  function stop(){
+    run++; anims.forEach(function(a){ try{ a.cancel(); }catch(e){} }); anims=[];
+    if(ov) ov.classList.remove("on"); document.documentElement.classList.remove("unf-run");
+  }
+  // What is on screen: workout mode's two halves, or the open tab's columns (Progress: each card).
+  function panes(){
+    if(document.documentElement.classList.contains("wm-open")) return arr(document.querySelectorAll("#wm .wm-g > *")).filter(vis);
+    var v=document.querySelector(".view.on"); if(!v) return [];
+    var sel=v.id==="vToday"?".today > *":v.id==="vWeek"?".wk > *":".pg-h, .pgrid > *";
+    return arr(v.querySelectorAll(sel)).filter(vis);
+  }
+  // A column's pieces, lists opened up into their rows, top to bottom.
+  function bits(p){
+    var o=[];
+    (function walk(el,depth){
+      arr(el.children).forEach(function(c){
+        if(depth<2&&(c.tagName==="UL"||/\b(days|face|notes-w|go-row)\b/.test(c.className))) walk(c,depth+1);
+        else if(vis(c)) o.push(c);
+      });
+    })(p,0);
+    return o.slice(0,14);
+  }
+  function tabsKf(two,y){
+    var b=two?"translateX(-50%) ":"";
+    return [{transform:b+"translate3d(0,"+y+",0)",opacity:0},{transform:b+"translate3d(0,0,0)",opacity:1}];
+  }
+
+  function unfold(){
+    var o=overlay(), l=o.querySelector(".u-l"), r=o.querySelector(".u-r");
+    o.classList.add("on");
+    var fx=l.getBoundingClientRect().right||innerWidth/2;
+    // the seam draws from the middle out, then the doors part and carry it away
+    arr(o.querySelectorAll(".u-e")).forEach(function(e){
+      go(e,[{transform:"scaleY(0)"},{transform:"scaleY(1)"}],{duration:300,easing:"cubic-bezier(.3,0,.2,1)",fill:"both"});
+      go(e,[{opacity:1},{opacity:0}],{duration:420,delay:520,easing:"ease-in",fill:"forwards"});
+    });
+    go(l,[{transform:"translate3d(0,0,0)"},{transform:"translate3d(-101%,0,0)"}],{duration:720,delay:250,easing:DOOR,fill:"both"});
+    go(r,[{transform:"translate3d(0,0,0)"},{transform:"translate3d(101%,0,0)"}],{duration:720,delay:250,easing:DOOR,fill:"both"});
+    go(o.querySelector(".u-w"),[{opacity:0,transform:"scaleX(.1)"},{opacity:1,transform:"scaleX(.8)",offset:.3},{opacity:0,transform:"scaleX(2.6)"}],
+      {duration:950,delay:230,easing:"ease-out",fill:"both"});
+    // each half swings flat off the hinge, its pieces spreading outward from the crease
+    var n={l:0,r:0};
+    panes().forEach(function(p){
+      var b=p.getBoundingClientRect(), wide=b.width>innerWidth*.6, left=(b.left+b.right)/2<fx, d=left?-1:1, c=n[left?"l":"r"]++*60;
+      if(wide) go(p,[{opacity:0,transform:"translate3d(0,14px,0)"},{opacity:1,transform:"translate3d(0,0,0)"}],{duration:600,delay:300,easing:OUT,fill:"backwards"});
+      else go(p,[{opacity:0,transformOrigin:left?"100% 50%":"0% 50%",transform:"perspective(1300px) rotateY("+(left?30:-30)+"deg)"},
+                 {opacity:1,transformOrigin:left?"100% 50%":"0% 50%",transform:"perspective(1300px) rotateY(0deg)"}],
+                {duration:820,delay:260+c,easing:OUT,fill:"backwards"});
+      var kids=wide?[]:bits(p);
+      kids.forEach(function(k,i){
+        go(k,[{opacity:0,transform:"translate3d("+(d*26)+"px,0,0)"},{opacity:1,transform:"translate3d(0,0,0)"}],
+          {duration:560,delay:330+c+i*42,easing:OUT,fill:"backwards"});
+      });
+    });
+    go($("top").querySelector(".top-in"),[{opacity:0,transform:"translate3d(0,-10px,0)"},{opacity:1,transform:"translate3d(0,0,0)"}],{duration:500,delay:380,easing:OUT,fill:"backwards"});
+    go($("tabs"),tabsKf(true,"140%"),{duration:620,delay:560,easing:OUT,fill:"backwards"});
+    buzz(12);
+  }
+
+  function fold(){
+    var o=overlay(), l=o.querySelector(".u-l"), r=o.querySelector(".u-r");
+    o.classList.add("on");
+    // no doors on the way down: just the seam, full height, pulled shut into a point
+    go(l,[{opacity:0},{opacity:0}],{duration:900,fill:"both"});
+    go(r,[{opacity:0},{opacity:0}],{duration:900,fill:"both"});
+    go(o.querySelector(".u-s"),[{opacity:1,transform:"scaleY(1)"},{opacity:1,transform:"scaleY(0)"}],{duration:440,easing:"cubic-bezier(.6,0,.3,1)",fill:"both"});
+    go(o.querySelector(".u-w"),[{opacity:.9,transform:"scaleX(1.6)"},{opacity:0,transform:"scaleX(.1)"}],{duration:420,easing:"ease-in",fill:"both"});
+    var wm=document.documentElement.classList.contains("wm-open"), t=wm?document.querySelector("#wm .wm-g"):document.querySelector(".view.on");
+    if(t){
+      var y=Math.max(0,innerHeight/2-t.getBoundingClientRect().top)+"px";
+      go(t,[{opacity:0,transformOrigin:"50% "+y,transform:"scale(.9)"},{opacity:1,transformOrigin:"50% "+y,transform:"scale(1)"}],
+        {duration:560,delay:120,easing:"cubic-bezier(.34,1.3,.5,1)",fill:"backwards"});
+    }
+    go($("tabs"),tabsKf(false,"100%"),{duration:460,delay:260,easing:OUT,fill:"backwards"});
+    buzz(8);
+  }
+
+  function play(open){
+    stop();
+    document.documentElement.classList.add("unf-run");
+    if(open) unfold(); else fold();
+    // tidy up once every piece has landed (cancelled by a newer show: that one tidies instead)
+    var me=run;
+    Promise.all(anims.map(function(a){ return a.finished; })).then(function(){ if(me===run) stop(); },function(){});
+  }
+  function changed(){
+    var ratio=innerWidth*innerHeight/area;
+    if(CALM||document.hidden) return;
+    if(mq.matches&&ratio>1.2) play(true);
+    else if(!mq.matches&&ratio<.85) play(false);
+  }
+  if(mq.addEventListener) mq.addEventListener("change",changed); else mq.addListener(changed);
+  // the size to compare against is the last one the screen settled on
+  addEventListener("resize",function(){ clearTimeout(settle); settle=setTimeout(function(){ area=innerWidth*innerHeight; },400); });
+  return play;
 })();
 
 // iOS only applies :active styles when a touch listener exists.
