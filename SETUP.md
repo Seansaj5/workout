@@ -1,6 +1,6 @@
 # Home Program: how it is wired
 
-Live URL: https://seansaj5.github.io/workout/
+Live URL: https://optimal.seansaj.net/
 
 ## The pieces
 

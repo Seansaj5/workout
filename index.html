@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Home Program</title>
+<title>Optimal</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0A0A0B">
 <meta name="color-scheme" content="dark">
@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Program">
+<meta name="apple-mobile-web-app-title" content="Optimal">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
@@ -94,7 +94,7 @@
   .brand{ display:flex; align-items:center; gap:9px; font:800 15px/1 var(--fd); letter-spacing:-.01em; }
   .brand .mk{ width:20px; height:20px; border-radius:6px; background:var(--ac); position:relative; flex:none; }
   .brand .mk::after{ content:""; position:absolute; left:5px; right:5px; top:9px; height:2px; background:var(--ac-ink); border-radius:2px; box-shadow:0 -4px 0 var(--ac-ink),0 4px 0 var(--ac-ink); opacity:.85; }
-  .top .date{ margin-left:auto; font:700 11px/1 var(--fm); letter-spacing:.1em; text-transform:uppercase; color:var(--t3); }
+  .top .date{ margin-left:auto; white-space:nowrap; font:700 11px/1 var(--fm); letter-spacing:.1em; text-transform:uppercase; color:var(--t3); }
   .top-t{ display:none; font:800 15px/1 var(--fd); }
   .streak{ display:flex; align-items:center; gap:6px; height:34px; padding:0 6px 0 10px; border-radius:11px; background:var(--s2); box-shadow:inset 0 0 0 1px var(--ln); }
   .streak svg{ width:14px; height:14px; fill:var(--t3); }
@@ -718,6 +718,29 @@
   }
   .btn .tick{ width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
   .meter{ position:relative; overflow:hidden; }
+
+  /* ---------- Optimal pages ---------- */
+  #logo{ display:block; }
+  .top #spotFab{ position:relative; width:34px; height:34px; border-radius:11px; background:var(--s2); box-shadow:inset 0 0 0 1px var(--ln); display:grid; place-items:center; }
+  .top #spotFab svg{ width:18px; height:18px; fill:none; stroke:var(--tx); stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; }
+  .wseg{ margin-bottom:12px; }
+  .op{ padding:16px; margin-bottom:12px; break-inside:avoid; }
+  .op .big{ font:800 56px/1 var(--fd); letter-spacing:-.03em; }
+  .op .big small{ display:inline; font:600 16px var(--fb); color:var(--t3); margin-left:6px; letter-spacing:0; }
+  .op .bar{ height:8px; border-radius:9px; background:var(--s4); overflow:hidden; margin:12px 0 4px; }
+  .op .bar i{ display:block; height:100%; background:var(--ac); }
+  .op .row{ display:flex; align-items:center; gap:12px; width:100%; min-height:48px; text-align:left; border-top:1px solid var(--ln); padding:8px 0; }
+  .op .row:first-of-type{ border-top:0; }
+  .op .grow{ flex:1; min-width:0; overflow-wrap:anywhere; }
+  .op small{ display:block; color:var(--t2); font-size:12.5px; }
+  .op .box{ width:26px; height:26px; border-radius:9px; border:2px solid var(--ln3); display:grid; place-items:center; flex:none; font-weight:700; }
+  .op .done .box{ background:var(--ok); border-color:var(--ok); color:#03140C; }
+  .op .x{ color:var(--t3); padding:8px 4px; font-size:20px; }
+  .op form{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .op input{ flex:1; min-width:90px; min-height:48px; padding:0 14px; border-radius:14px; border:1px solid var(--ln2); background:var(--bg); font-size:16px; }
+  .op ul.tips li{ padding:8px 0; border-top:1px solid var(--ln); color:var(--t2); }
+  .op ul.tips li:first-child{ border-top:0; }
+  .op ul.tips b{ color:var(--tx); }
 </style>
 
 </head>
@@ -726,15 +749,25 @@
 
   <header class="top" id="top">
     <div class="top-in">
-      <span class="brand"><i class="mk" aria-hidden="true"></i><span id="brandT">Home Program</span></span>
+      <span class="brand"><canvas id="logo" role="img" aria-label="Optimal"></canvas></span>
       <span class="date" id="clock"></span>
+      <button type="button" id="spotFab" aria-haspopup="dialog" aria-label="Ask Spot, your coach"><i class="sp-dot" aria-hidden="true"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4.5 3.5V17.5H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" stroke-width="2.6"/></svg></button>
       <button class="streak" id="streakBtn" type="button" aria-label="Progress"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8.6 1C9 3.3 7.6 4.6 6.4 5.9 5.3 7.1 4.2 8.4 4.2 10.3A3.8 3.8 0 0 0 8 14.5a3.9 3.9 0 0 0 3.9-4.1c0-1.6-.7-2.6-1.4-3.5-.2 1-.8 1.7-1.5 2 .5-2.8-.3-5.6-.4-7.9z"/></svg><b id="streakN">0</b><span class="lvchip" id="lvChip">LV<i id="xpLv">1</i></span></button>
     </div>
   </header>
 
   <main>
+    <section class="view on" id="vHome" aria-label="Home"><div class="pg-h"><h1>Home</h1></div><div class="pgrid" id="vHomeBody"></div></section>
+
+    <section class="view" id="vFood" aria-label="Calories"><div class="pg-h"><h1>Calories</h1></div><div class="pgrid" id="vFoodBody"></div></section>
+
+    <section class="view" id="vDays" aria-label="Days"><div class="pg-h"><h1>Days</h1></div><div class="pgrid" id="vDaysBody"></div></section>
+
+    <section class="view" id="vRec" aria-label="Recovery"><div class="pg-h"><h1>Recovery</h1></div><div class="pgrid" id="vRecBody"></div></section>
+
     <!-- Today -->
-    <section class="view on" id="vToday" aria-label="Today">
+    <section class="view" id="vToday" aria-label="Today">
+      <div class="seg wseg"><button type="button" data-go="today" aria-pressed="true">Today</button><button type="button" data-go="week" aria-pressed="false">Week</button></div>
       <div class="today">
         <div class="t-l">
           <div class="hero" id="hero">
@@ -771,6 +804,7 @@
 
     <!-- Week -->
     <section class="view" id="vWeek" aria-label="Week">
+      <div class="seg wseg"><button type="button" data-go="today" aria-pressed="false">Today</button><button type="button" data-go="week" aria-pressed="true">Week</button></div>
       <div class="wk">
         <div class="pg-h"><h1>Week</h1><span class="k" id="wkRange"></span></div>
         <div class="days" id="days" role="group" aria-label="Day"></div>
@@ -819,11 +853,13 @@
 </div>
 
 <nav class="tabs" id="tabs" aria-label="Sections">
-  <button type="button" data-tab="today" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></svg><span>Today</span></button>
-  <button type="button" data-tab="week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Week</span></button>
-  <button type="button" class="tab-go" id="tabGo"><span class="gi"><svg class="g-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg><svg class="g-done" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3L12.5 5"/></svg></span><span id="tabGoL">Start</span></button>
+  <button type="button" data-tab="home" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg><span>Home</span></button>
+  <button type="button" data-tab="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10"/></svg><span>Workout</span></button>
+  <button type="button" data-tab="food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-3 2-4 6-3 10h3"/></svg><span>Food</span></button>
+  <button type="button" data-tab="days"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></svg><span>Days</span></button>
   <button type="button" data-tab="prog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V13M12 19V8M19 19V4"/></svg><span>Progress</span></button>
-  <button type="button" id="spotFab" aria-haspopup="dialog" aria-label="Ask Spot, your coach"><i class="sp-dot" aria-hidden="true"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4.5 3.5V17.5H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" stroke-width="2.6"/></svg><span>Coach</span></button>
+  <button type="button" data-tab="rec"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13A8 8 0 1 1 11 4a6 6 0 0 0 9 9z"/></svg><span>Recover</span></button>
+  <button type="button" class="tab-go" id="tabGo" hidden><span class="gi"><svg class="g-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg><svg class="g-done" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3L12.5 5"/></svg></span><span id="tabGoL">Start</span></button>
 </nav>
 
 <div class="rest" id="rest" role="timer" aria-label="Rest timer">
@@ -1671,8 +1707,8 @@ function opt(p,l,s,def){
 function exportLog(){
   try{
     var a=document.createElement("a");
-    a.href=URL.createObjectURL(new Blob([JSON.stringify({app:"home-program",v:1,log:LOG,bw:BWLOG})],{type:"application/json"}));
-    a.download="home-program-log-"+TODAY+".json";
+    a.href=URL.createObjectURL(new Blob([JSON.stringify({app:"home-program",v:1,log:LOG,bw:BWLOG,op:Optimal.dump()})],{type:"application/json"}));
+    a.download="optimal-log-"+TODAY+".json";
     document.body.appendChild(a); a.click();
     setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1500);
     $("bkS").textContent="Exported "+Object.keys(LOG).length+" days.";
@@ -1702,9 +1738,10 @@ $("importFile").onchange=function(){
       });
       if(o.bw&&typeof o.bw==="object") Object.keys(o.bw).forEach(function(d){ if(/^\d{4}-\d\d-\d\d$/.test(d)&&num(o.bw[d])!=null&&BWLOG[d]==null){ BWLOG[d]=o.bw[d]; n++; } });
       writeJSON("hp.bw",BWLOG);
+      n+=Optimal.load(o.op);
       saveLog(); XPS.past=null; render();
       msg="Added "+n+" day"+(n===1?"":"s")+". Days already on this phone were kept.";
-    }catch(err){ msg="That file is not a Home Program log."; }
+    }catch(err){ msg="That file is not an Optimal log."; }
     renderProgress();
     $("bkS").textContent=msg;
     input.value="";
@@ -2099,7 +2136,7 @@ var Story=(function(){
 })();
 
 /* ================= Ledger: the frame around the logic above ================= */
-var TAB="today", OPEN={};
+var TAB="home", OPEN={};
 
 function startSession(){ var L=dayLog(); if(!L.a){ L.a=Date.now(); saveLog(); } tickClock(); }
 function tickClock(){
@@ -2301,6 +2338,7 @@ function focusHTML(d){ return d.f.map(function(f){ return "<span>"+f+"</span>"; 
 function paintHero(){
   var d=PLAN[todayKey], q=isQuick();
   $("title").textContent=d.t;
+  $("lfName").textContent=d.t;
   $("dayN").textContent=d.n;
   $("kicker").innerHTML="Today"+(q?' <span class="qk-tag">· Quick day</span>':'');
   $("blurb").textContent=q?"Quick day. The three lifts that matter most, two sets each, then you're out. It still counts for your streak.":d.b;
@@ -2351,13 +2389,14 @@ function paintWeek(anim){
 }
 
 /* ---------- tabs ---------- */
-var VIEWS={today:"vToday",week:"vWeek",prog:"vProg"};
+var VIEWS={home:"vHome",today:"vToday",week:"vWeek",food:"vFood",days:"vDays",prog:"vProg",rec:"vRec"};
 function showTab(t,stay){
   if(t===TAB){ if(!stay) window.scrollTo({top:0,behavior:CALM?"auto":"smooth"}); return; }
   TAB=t;
   Object.keys(VIEWS).forEach(function(v){ $(VIEWS[v]).classList.toggle("on",v===t); });
-  [].forEach.call($("tabs").querySelectorAll("[data-tab]"),function(b){ var on=b.dataset.tab===t; b.classList.toggle("on",on); if(on) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
+  [].forEach.call($("tabs").querySelectorAll("[data-tab]"),function(b){ var on=b.dataset.tab===(t==="week"?"today":t); b.classList.toggle("on",on); if(on) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
   if(t==="prog") renderProgress();
+  if(window.Optimal) Optimal.paint(t);
   window.scrollTo(0,0);
   buzz(5);
 }
@@ -2545,7 +2584,7 @@ function makeCard(){
     g.font="700 28px 'JetBrains Mono',monospace";
     g.fillStyle="#A8A39B"; g.fillText("HOME PROGRAM",148,1268);
     if(st>1){ g.fillStyle=AC; g.textAlign="right"; g.fillText(st+" DAY STREAK",996,1268); g.textAlign="left"; }
-    c.toBlob(function(b){ if(b) CARD=new File([b],"home-program-"+TODAY+".png",{type:"image/png"}); },"image/png");
+    c.toBlob(function(b){ if(b) CARD=new File([b],"optimal-"+TODAY+".png",{type:"image/png"}); },"image/png");
   }
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(draw,draw); else draw();
 }
@@ -3356,6 +3395,147 @@ setInterval(tickClock,1000);
   if(!cfg.seen) setTimeout(function(){ if(!isOpen){ fab.classList.add("hint"); setTimeout(function(){ fab.classList.remove("hint"); },5200); } },2400);
 
   window.Spot={open:open,close:close,brain:brain,sseBlock:sseBlock,ask:function(q){ open(); setTimeout(function(){ send(q); },isOpen&&booted?60:380); }};
+})();
+</script>
+<script>
+/* Optimal: Home, Calories, Days and Recovery pages. Data lives in localStorage under op.* */
+var Optimal=(function(){
+  var KEYS={ch:{},food:{},goal:{},saved:{list:[]},daily:{},done:{}};
+  function get(k){ var o=readJSON("op."+k); return Object.keys(o).length?o:JSON.parse(JSON.stringify(KEYS[k])); }
+  function put(k,v){ writeJSON("op."+k,v); }
+  function esc(t){ return String(t).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function at(s){ var p=s.split("-"); return new Date(+p[0],p[1]-1,+p[2],12); }
+  function minEnd(){ var d=new Date(); d.setHours(12,0,0,0); var day=d.getDate(); d.setMonth(d.getMonth()+1); if(d.getDate()!==day) d.setDate(0); return ymd(d); }
+  function challenge(){
+    var c=get("ch"); if(!c.start||!c.end) return null;
+    var total=Math.round((at(c.end)-at(c.start))/864e5)+1, n=Math.round((at(TODAY)-at(c.start))/864e5)+1;
+    return {start:c.start,end:c.end,total:total,n:Math.max(1,Math.min(n,total)),left:Math.max(0,total-n),over:n>total};
+  }
+  // The everyday list. "lift" items only show on lifting days.
+  function daily(){
+    var d=get("daily");
+    if(!d.list) d.list=[
+      {id:"red",n:"Red light therapy",s:"Every day"},
+      {id:"sauna",n:"Sauna, 15 minutes",s:"After your workout",lift:1},
+      {id:"facial",n:"Facial routine",s:"Placeholder: waiting for your steps"},
+      {id:"p1",n:"Daily thing 1",s:"Placeholder"},
+      {id:"p2",n:"Daily thing 2",s:"Placeholder"}];
+    return d.list.filter(function(x){ return !x.lift||(todayKeyOverride||todayKey)!=="sun"; });
+  }
+  function foods(){ return get("food")[TODAY]||[]; }
+  function eaten(){ return foods().reduce(function(a,f){ return a+f.c; },0); }
+  function card(title,body,right){ return '<section class="card op"><div class="sec-h"><h2>'+title+'</h2>'+(right?'<span class="count">'+right+'</span>':'')+'</div>'+body+'</section>'; }
+  function bar(f){ return '<div class="bar"><i style="width:'+Math.round(Math.min(1,f)*100)+'%"></i></div>'; }
+  function checklist(edit){
+    var done=get("done")[TODAY]||{};
+    return daily().map(function(x){
+      return '<div style="display:flex;align-items:center;gap:8px"><button type="button" class="row'+(done[x.id]?' done':'')+'" data-op="tick" data-id="'+esc(x.id)+'" aria-pressed="'+!!done[x.id]+'"><span class="box">'+(done[x.id]?'✓':'')+'</span><span class="grow">'+esc(x.n)+(x.s?'<small>'+esc(x.s)+'</small>':'')+'</span></button>'+
+        (edit?'<button type="button" class="x" data-op="deldaily" data-id="'+esc(x.id)+'" aria-label="Remove '+esc(x.n)+'">×</button>':'')+'</div>';
+    }).join("");
+  }
+  function doneCount(){ var done=get("done")[TODAY]||{}, l=daily(); return l.filter(function(x){ return done[x.id]; }).length+" / "+l.length; }
+  function foodTotal(){
+    var goal=get("goal").n, e=eaten();
+    return '<div class="big">'+e+'<small>'+(goal?"/ "+goal+" cal":"cal today")+'</small></div>'+(goal?bar(e/goal):"");
+  }
+  function dayBig(c){ return '<div class="big">'+c.n+'<small>of '+c.total+'</small></div>'+bar(c.n/c.total)+'<small>'+(c.over?"Challenge finished.":c.left+" days left, ends "+shortDate(c.end))+'</small>'; }
+  function starter(){
+    return '<p class="sub">You start today. Pick your end date, at least one month away.</p><form data-f="start"><input type="date" name="end" min="'+minEnd()+'" value="'+minEnd()+'" required aria-label="End date"><button class="btn">Start challenge</button></form>';
+  }
+  var go=function(t,label){ return '<button type="button" class="btn ghost" data-op="open" data-id="'+t+'" style="margin-top:12px">'+label+'</button>'; };
+
+  var PAGES={
+    home:function(){
+      var c=challenge(), d=PLAN[todayKey], n=streak();
+      return card("Challenge",c?dayBig(c):'<p class="sub">No challenge running yet.</p>'+go("days","Set your end date"))+
+        card("Today’s workout",'<div class="big">'+d.t+'</div><small>'+d.f.join(" · ")+'</small>'+go("today","Open workout"),n+" day streak")+
+        card("Calories",foodTotal()+go("food","Log food"))+
+        card("Every day",checklist(false),doneCount());
+    },
+    food:function(){
+      var list=foods(), saved=get("saved").list;
+      return card("Today",foodTotal()+
+          '<form data-f="food"><input name="n" placeholder="Food" maxlength="60" required aria-label="Food"><input name="c" type="number" inputmode="numeric" min="1" max="9999" placeholder="Calories" required aria-label="Calories"><button class="btn">Log</button></form>')+
+        card("Eaten",list.length?list.map(function(f,i){ return '<div class="row"><span class="grow">'+esc(f.n)+'</span><b>'+f.c+'</b><button type="button" class="x" data-op="delfood" data-id="'+i+'" aria-label="Remove">×</button></div>'; }).join(""):'<p class="sub">Nothing logged yet today.</p>')+
+        card("Quick add",saved.length?saved.map(function(f,i){ return '<button type="button" class="row" data-op="again" data-id="'+i+'"><span class="grow">'+esc(f.n)+'</span><b>+'+f.c+'</b></button>'; }).join(""):'<p class="sub">Foods you log show up here.</p>')+
+        card("Daily goal",'<form data-f="goal"><input name="g" type="number" inputmode="numeric" min="500" max="9999" placeholder="Calories a day" value="'+(get("goal").n||"")+'" required aria-label="Daily goal"><button class="btn ghost">Save</button></form>');
+    },
+    days:function(){
+      var c=challenge(), top;
+      if(!c) top=card("Start your challenge",starter());
+      else top=card("Day count",dayBig(c)+'<small>Started '+shortDate(c.start)+'</small><form data-f="end"><input type="date" name="end" min="'+minEndFrom(c.start)+'" value="'+c.end+'" required aria-label="End date"><button class="btn ghost">Change end</button></form><button type="button" class="btn ghost" data-op="stop" style="margin-top:8px">'+(ARM?"Tap again to end it":"End challenge")+'</button>');
+      return top+card("Every day",checklist(true)+'<form data-f="daily"><input name="n" placeholder="Add your own" maxlength="60" required aria-label="New daily task"><button class="btn">Add</button></form>',doneCount());
+    },
+    rec:function(){
+      var tips=function(a){ return '<ul class="tips">'+a.map(function(t){ return "<li><b>"+t[0]+"</b> "+t[1]+"</li>"; }).join("")+"</ul>"; };
+      return card("Recovery tips",tips([
+          ["Sleep.","8 to 10 hours, same bedtime. Muscle is built here."],
+          ["Protein.","Spread it over 3 or 4 meals."],
+          ["Water.","Drink through the day, and more around the sauna."],
+          ["Walk.","20 to 30 easy minutes on rest days."],
+          ["Deload.","Week seven: one set at about 60 percent."],
+          ["Pain.","Sore is normal. Sharp or joint pain means stop that lift."]]))+
+        card("Sauna",tips([["15 minutes","after your workout."],["Drink water","before and after."],["Get out","if you feel dizzy, sick or lightheaded."]]),"After lifting")+
+        card("Red light",tips([["Every day."," Follow your device’s time and distance."],["Protect your eyes."," Don’t stare into the lights."]]),"Daily")+
+        card("Facial routine",'<p class="sub">Placeholder. Your steps go here once you send them.</p>'+tips([["Step 1.","To be added"],["Step 2.","To be added"],["Step 3.","To be added"]]),"Coming soon");
+    }
+  };
+  function minEndFrom(start){ var d=at(start), day=d.getDate(); d.setMonth(d.getMonth()+1); if(d.getDate()!==day) d.setDate(0); return ymd(d); }
+  var ARM=false, todayKeyOverride=null;
+  function paint(t){
+    var el=document.getElementById(VIEWS[t]+"Body");
+    if(PAGES[t]&&el) el.innerHTML=PAGES[t]();
+  }
+  function logFood(n,c){
+    var f=get("food"); (f[TODAY]||(f[TODAY]=[])).push({n:n,c:c}); put("food",f);
+    var s=get("saved"); s.list=[{n:n,c:c}].concat(s.list.filter(function(x){ return x.n.toLowerCase()!==n.toLowerCase(); })).slice(0,12); put("saved",s);
+  }
+  document.addEventListener("click",function(e){
+    var go=e.target.closest("[data-go]");
+    if(go){ showTab(go.dataset.go,true); return; }
+    var b=e.target.closest("[data-op]"); if(!b) return;
+    var op=b.dataset.op, id=b.dataset.id;
+    if(op==="open"){ showTab(id); return; }
+    if(op==="tick"){ var d=get("done"), day=d[TODAY]||(d[TODAY]={}); if(day[id]) delete day[id]; else day[id]=1; put("done",d); }
+    if(op==="deldaily"){ var l=get("daily"); daily(); l.list=(l.list||fullDaily()).filter(function(x){ return x.id!==id; }); put("daily",l); }
+    if(op==="delfood"){ var f=get("food"); f[TODAY].splice(+id,1); put("food",f); }
+    if(op==="again"){ var s=get("saved").list[+id]; if(s) logFood(s.n,s.c); }
+    if(op==="stop"){ if(!ARM){ ARM=true; setTimeout(function(){ ARM=false; paint(TAB); },4000); } else { ARM=false; put("ch",{}); } }
+    buzz(6); paint(TAB);
+  });
+  // The whole list, including the lifting-day items, saved the first time it is edited.
+  function fullDaily(){ todayKeyOverride="mon"; var l=daily(); todayKeyOverride=null; return l; }
+  document.addEventListener("submit",function(e){
+    var f=e.target.dataset.f; if(!f) return;
+    e.preventDefault();
+    var d=new FormData(e.target);
+    if(f==="start"){ if(d.get("end")<minEnd()) return; put("ch",{start:TODAY,end:d.get("end")}); }
+    if(f==="end"){ var c=get("ch"); if(d.get("end")<minEndFrom(c.start)) return; c.end=d.get("end"); put("ch",c); }
+    if(f==="food"){ var n=d.get("n").trim(), cal=Math.round(+d.get("c")); if(!n||!(cal>0)) return; logFood(n,cal); }
+    if(f==="goal"){ put("goal",{n:Math.round(+d.get("g"))}); }
+    if(f==="daily"){ var name=d.get("n").trim(); if(!name) return; var l=get("daily"); if(!l.list) l.list=fullDaily(); l.list.push({id:"u"+Date.now(),n:name}); put("daily",l); }
+    paint(TAB);
+  });
+  function dump(){ var o={}; Object.keys(KEYS).forEach(function(k){ o[k]=readJSON("op."+k); }); return o; }
+  // Imports only fill in what this phone does not have yet.
+  function load(o){
+    var n=0; if(!o||typeof o!=="object") return 0;
+    Object.keys(KEYS).forEach(function(k){
+      if(o[k]&&typeof o[k]==="object"&&!Object.keys(readJSON("op."+k)).length&&Object.keys(o[k]).length){ put(k,o[k]); n++; }
+    });
+    return n;
+  }
+  return {paint:paint,dump:dump,load:load};
+})();
+(function(){
+  var G={O:".###.|#...#|#...#|#...#|#...#|#...#|.###.",P:"####.|#...#|#...#|####.|#....|#....|#....",T:"#####|..#..|..#..|..#..|..#..|..#..|..#..",I:"###|.#.|.#.|.#.|.#.|.#.|###",M:"#...#|##.##|#.#.#|#.#.#|#...#|#...#|#...#",A:".###.|#...#|#...#|#####|#...#|#...#|#...#",L:"#....|#....|#....|#....|#....|#....|#####"};
+  var c=document.getElementById("logo"), px=3, k=3, w=0;
+  "OPTIMAL".split("").forEach(function(ch){ w+=G[ch].indexOf("|")+1; });
+  c.width=w*px*k; c.height=8*px*k; c.style.width=w*px+"px"; c.style.height=8*px+"px";
+  var x=c.getContext("2d"), col=getComputedStyle(document.documentElement).getPropertyValue("--ac").trim(); x.scale(k,k); x.fillStyle=col;
+  var o=0;
+  "OPTIMAL".split("").forEach(function(ch){ var r=G[ch].split("|"); r.forEach(function(l,j){ for(var i=0;i<l.length;i++) if(l[i]==="#") x.fillRect((o+i)*px,j*px+1,px-.3,px-.3); }); o+=r[0].length+1; });
+  Optimal.paint("home");
 })();
 </script>
 <script>

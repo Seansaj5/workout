@@ -1,6 +1,6 @@
 {
-  "name": "Home Program",
-  "short_name": "Program",
+  "name": "Optimal",
+  "short_name": "Optimal",
   "display": "standalone",
   "start_url": "./",
   "scope": "./",
