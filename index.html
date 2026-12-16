@@ -745,6 +745,14 @@ try{if(location.hash.indexOf("#move=")===0){if(document.referrer.indexOf("https:
   .op ul.tips b{ color:var(--tx); }
 </style>
 
+<style>
+  html.booting body::after{ content:""; position:fixed; inset:0; z-index:499; background:#0A0A0B; }
+  html.fx-bg body{ background:transparent; }
+  html.fx-bg .card{ background:rgba(18,18,20,.72); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+  html.fx-bg .top{ background:rgba(10,10,11,.6); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+  html.fx-bg .tabs{ background:rgba(10,10,11,.8); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+</style>
+<script>try{var bp=JSON.parse(localStorage.getItem("hp.prefs")||"{}");if(bp.boot!==false&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("booting");setTimeout(function(){document.documentElement.classList.remove("booting")},4000);}}catch(e){}</script>
 </head>
 <body>
 <div class="app" id="app">
@@ -2499,6 +2507,8 @@ function renderProgress(){
     pc("16 weeks",'<span class="hm-lg" aria-hidden="true">Less<i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i>More</span>',heatHTML()+'<p class="hm-tip" id="hmTip">Share of each day’s sets ticked. Tap a day.</p>')+
     pc("Badges","",badgesHTML())+
     pc("Settings","",
+      opt("boot","Loading screen","The terminal start-up when you open Optimal. There is always a Skip button.")+
+      opt("bg","Moving background","Turn off to save battery.")+
       opt("rest","Rest timer","Starts when you tick a set: 3 min after big lifts, 90 s after the rest.")+
       opt("sound","Sounds","A pop when you tick a set and a chime when rest ends. Ringer on.")+
       opt("voice","Voice coach","Calls ten seconds, then says when rest is up and what comes next.",false)+
@@ -3538,8 +3548,12 @@ var Optimal=(function(){
   var o=0;
   "OPTIMAL".split("").forEach(function(ch){ var r=G[ch].split("|"); r.forEach(function(l,j){ for(var i=0;i<l.length;i++) if(l[i]==="#") x.fillRect((o+i)*px,j*px+1,px-.3,px-.3); }); o+=r[0].length+1; });
   Optimal.paint("home");
+  var c=get();
+  function get(){ var o=readJSON("op.ch"); return o.start?"Challenge day "+(Math.round((new Date(TODAY+"T12:00")-new Date(o.start+"T12:00"))/864e5)+1):"Ready when you are"; }
+  window.OPTIMAL_BOOT={day:PLAN[todayKey].t,line:c};
 })();
 </script>
+<script src="fx.js" defer></script>
 <script>
 // Offline support. Progressive enhancement: the page works without it.
 if ('serviceWorker' in navigator) {

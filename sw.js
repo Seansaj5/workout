@@ -4,7 +4,7 @@
 // this file. You do NOT need to bump it for edits to index.html: the page is
 // fetched network-first, so a fresh copy is picked up on the next open with
 // signal.
-const CACHE_VERSION = 'v10';
+const CACHE_VERSION = 'v11';
 const CACHE_PREFIX = 'home-program-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
@@ -12,6 +12,7 @@ const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 const PRECACHE = [
   './',
   './index.html',
+  './fx.js',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png'
@@ -53,6 +54,7 @@ self.addEventListener('fetch', event => {
     // Cache key without the query string, so ./?anything still hits ./
     const key = url.origin + url.pathname;
     const isPage = request.mode === 'navigate'
+      || url.pathname.endsWith('/fx.js')
       || url.pathname.endsWith('/')
       || url.pathname.endsWith('/index.html');
     event.respondWith(isPage ? networkFirst(key) : cacheFirst(request, key));
